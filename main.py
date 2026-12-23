@@ -24,11 +24,17 @@ Patch-Test Safety Note:
 Apply a drop of the finished diluted blend to your inner forearm. Wait 24 hours. Stop use immediately if irritation occurs."""
 
 def main():
-    output_dir = "/output"
-    file_path = "entry.txt"
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
         os.makedirs(output_dir, exist_ok=True)
-        target_path = os.path.join(output_dir, file_path)
+        target_path = os.path.join(output_dir, "entry.txt")
         with open(target_path, "w", encoding="utf-8") as f:
             f.write(ENTRY_TEXT)
-        print(f"Successfully wrote entry to {target_path}")
+    except OSError:
+        target_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt")
+        with open(target_path, "w", encoding="utf-8") as f:
+            f.write(ENTRY_TEXT)
+
+
+if __name__ == "__main__":
+    main()
